@@ -3,6 +3,7 @@ package NestVantage.API.controller;
 
 import NestVantage.API.entity.Conversation;
 import NestVantage.API.service.ConversationPersistenceService;
+import NestVantage.API.service.ai.DashboardAIContextService;
 import NestVantage.API.service.ai.GeminiService;
 
 import org.springframework.http.HttpStatus;
@@ -22,14 +23,22 @@ public class AIChatController {
 
     private final GeminiService geminiService;
     private final ConversationPersistenceService persistenceService;
+    private final DashboardAIContextService dashboardAIContextService;
 
     public AIChatController(
             GeminiService geminiService,
-            ConversationPersistenceService persistenceService) {
+            ConversationPersistenceService persistenceService,
+            DashboardAIContextService dashboardAIContextService) {
 
         this.geminiService = geminiService;
         this.persistenceService = persistenceService;
+        this.dashboardAIContextService = dashboardAIContextService;
     }
+
+    // --------------------------------------------------
+    // BUYER CHAT
+    // Existing endpoint and persistence are preserved.
+    // --------------------------------------------------
 
     @PostMapping("/chat")
     public ResponseEntity<?> chat(
@@ -69,12 +78,13 @@ public class AIChatController {
                     conversation, "BUYER", message
             );
 
-            String context = (String) request.get("context");
+            String chatHistory = (String) request.get("context");
 
-                String aiInput = (context == null || context.isBlank())
+            String aiInput = (chatHistory == null || chatHistory.isBlank())
                     ? message
-                    : context + "\nBuyer: " + message;
+                    : chatHistory + "\nUser: " + message;
 
+            // Use the original Buyer Chat AI prompt and fact sheets.
             String reply = geminiService.generateReply(aiInput);
 
             persistenceService.saveMessage(
@@ -87,15 +97,19 @@ public class AIChatController {
                             "reply", reply
                     )
             );
+
         } catch (AccessDeniedException exception) {
-                return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                        .body(Map.of("error", exception.getMessage()));   
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", exception.getMessage()));
 
         } catch (IllegalArgumentException exception) {
+
             return ResponseEntity.badRequest()
                     .body(Map.of("error", exception.getMessage()));
 
         } catch (Exception exception) {
+
             exception.printStackTrace();
 
             return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
@@ -104,5 +118,66 @@ public class AIChatController {
                             "AI service is temporarily unavailable. Please try again."
                     ));
         }
+    }
+
+    // --------------------------------------------------
+    // DASHBOARD AI
+    // Read-only business assistant.
+    // Does not write to buyer conversations or business records.
+    // --------------------------------------------------
+
+    @PostMapping("/dashboard-chat")
+    public ResponseEntity<?> dashboardChat(
+            @RequestBody Map<String, Object> request) {
+
+        String message = (String) request.get("message");
+
+        if (message == null || message.isBlank()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Message cannot be empty."));
+        }
+
+        try {
+            // Build trusted business context from the authenticated user's role.
+            String businessContext =
+                    dashboardAIContextService.buildContextForCurrentUser();
+
+            // Frontend context is only recent conversation history.
+            // It is never used as a source of business facts.
+            String chatHistory = (String) request.get("context");
+
+            String aiInput = (chatHistory == null || chatHistory.isBlank())
+                    ? message
+                    : chatHistory + "\nUser: " + message;
+
+            String reply = geminiService.generateDashboardReply(
+                    businessContext,
+                    aiInput
+            );
+
+            return ResponseEntity.ok(
+                    Map.of("reply", reply)
+            );
+
+        } catch (AccessDeniedException exception) {
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", exception.getMessage()));
+
+        } catch (IllegalArgumentException exception) {
+
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", exception.getMessage()));
+
+        } catch (Exception exception) {
+
+            exception.printStackTrace();
+
+            return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
+                    .body(Map.of(
+                            "error",
+                            "Dashboard AI is temporarily unavailable. Please try again."
+                    ));
+                }
     }
 }
