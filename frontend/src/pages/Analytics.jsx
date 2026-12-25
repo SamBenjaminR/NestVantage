@@ -1,15 +1,11 @@
-
 import { useEffect, useState } from 'react'
 import {
   Users,
   CalendarDays,
   CheckCircle2,
-  UserX,
   TrendingUp,
-  Clock,
   BarChart3,
   RefreshCw,
-  XCircle,
   Timer,
   Headset,
   IndianRupee,
@@ -66,34 +62,31 @@ function ResponseTimeSection({
   countLabel,
   emptyMessage,
   icon: Icon,
-  iconColor,
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
       <div className="flex items-center gap-2">
-        <Icon size={20} className={iconColor} />
-        <h2 className="font-semibold text-slate-900">
-          {title}
-        </h2>
+        <Icon size={20} className="text-[var(--accent)]" />
+        <h2 className="font-semibold">{title}</h2>
       </div>
 
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-[var(--text-secondary)]">
         {description}
       </p>
 
       <div className="mt-5 flex flex-wrap items-end gap-4">
-        <p className="text-3xl font-bold text-slate-900">
+        <p className="text-3xl font-bold">
           {formatResponseTime(averageSeconds)}
         </p>
 
-        <p className="pb-1 text-sm text-slate-400">
+        <p className="pb-1 text-sm text-[var(--text-secondary)]">
           Based on {responseCount || 0} {countLabel}
         </p>
       </div>
 
       {sourceData.length > 0 ? (
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <h3 className="text-sm font-semibold text-slate-700">
+        <div className="mt-6 border-t border-[var(--border-color)] pt-5">
+          <h3 className="text-sm font-semibold">
             First Response Time by Lead Source
           </h3>
 
@@ -103,16 +96,16 @@ function ResponseTimeSection({
                 key={item.source}
                 className="flex flex-wrap items-center justify-between gap-2"
               >
-                <span className="text-sm font-medium text-slate-700">
+                <span className="text-sm font-medium">
                   {item.source}
                 </span>
 
                 <div className="text-right">
-                  <span className="text-sm font-semibold text-slate-900">
+                  <span className="text-sm font-semibold">
                     {formatResponseTime(item.averageResponseSeconds)}
                   </span>
 
-                  <span className="ml-2 text-xs text-slate-400">
+                  <span className="ml-2 text-xs text-[var(--text-secondary)]">
                     ({item.responseCount} {countLabel})
                   </span>
                 </div>
@@ -121,11 +114,11 @@ function ResponseTimeSection({
           </div>
         </div>
       ) : (
-        <p className="mt-5 text-sm text-slate-400">
+        <p className="mt-5 text-sm text-[var(--text-secondary)]">
           {emptyMessage}
         </p>
       )}
-    </div>
+    </section>
   )
 }
 
@@ -249,82 +242,80 @@ function Analytics() {
       value: totalLeads,
       description: 'Leads recorded in database',
       icon: Users,
-      color: 'bg-blue-50 text-blue-600',
     },
     {
       title: 'Total Site Visits',
       value: totalVisits,
       description: 'All visit records',
       icon: CalendarDays,
-      color: 'bg-purple-50 text-purple-600',
     },
     {
       title: 'Completed Visits',
       value: completed,
       description: 'Successfully completed',
       icon: CheckCircle2,
-      color: 'bg-green-50 text-green-600',
     },
     {
       title: 'Show-up Rate',
       value: `${showUpRate}%`,
       description: `${completed} completed out of ${decidedVisits} decided visits`,
       icon: TrendingUp,
-      color: 'bg-orange-50 text-orange-600',
     },
   ]
 
   if (loading) {
     return (
-      <div className="p-6">
-        <p className="text-slate-500">Loading analytics...</p>
-      </div>
+      <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-6">
+        <p className="text-[var(--text-on-canvas)] opacity-70">
+          Loading analytics...
+        </p>
+      </main>
     )
   }
 
   if (error) {
     return (
-      <div className="p-6">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-6">
+        <h1 className="text-2xl font-bold text-[var(--text-on-canvas)]">
           Analytics
         </h1>
 
-        <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-5">
-          <p className="text-red-700">{error}</p>
+        <div className="mt-6 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)]">
+          <p>{error}</p>
 
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+            className="mt-4 rounded-lg bg-[var(--accent)] px-4 py-2 text-white transition-colors hover:bg-[var(--accent-hover)]"
           >
             Try Again
           </button>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    <main className="mx-auto w-full max-w-7xl space-y-6 bg-[var(--app-bg)] p-6 text-[var(--text-on-canvas)]">
 
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold">
             Analytics
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm opacity-70">
             Lead and site-visit performance overview
           </p>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs opacity-60">
             Based on records currently stored in the database
           </p>
         </div>
 
         <button
           onClick={() => window.location.reload()}
-          className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="flex items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
         >
           <RefreshCw size={16} />
           Refresh
@@ -339,23 +330,23 @@ function Analytics() {
           return (
             <div
               key={metric.title}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-sm font-medium text-[var(--text-secondary)]">
                   {metric.title}
                 </p>
 
-                <div className={`rounded-lg p-2 ${metric.color}`}>
+                <div className="rounded-lg bg-[var(--accent)] p-2 text-white">
                   <Icon size={20} />
                 </div>
               </div>
 
-              <h2 className="mt-4 text-3xl font-bold text-slate-900">
+              <h2 className="mt-4 text-3xl font-bold">
                 {metric.value}
               </h2>
 
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 {metric.description}
               </p>
             </div>
@@ -373,7 +364,6 @@ function Analytics() {
         countLabel="conversations"
         emptyMessage="No linked conversations with response data available yet."
         icon={Timer}
-        iconColor="text-blue-600"
       />
 
       {/* Human Response Time */}
@@ -386,22 +376,21 @@ function Analytics() {
         countLabel="leads"
         emptyMessage="No leads have a recorded human response yet. Use Mark as Responded on a lead to start tracking."
         icon={Headset}
-        iconColor="text-purple-600"
       />
 
       {/* Cost per Completed Visit */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <IndianRupee size={20} className="text-green-600" />
+              <IndianRupee size={20} className="text-[var(--accent)]" />
 
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold">
                 Cost per Completed Visit by Source
               </h2>
             </div>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Monthly marketing spend divided by completed site visits
             </p>
           </div>
@@ -411,23 +400,23 @@ function Analytics() {
             value={selectedMonth}
             max={getCurrentMonth()}
             onChange={event => setSelectedMonth(event.target.value)}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-500"
+            className="rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--input-text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />
         </div>
 
         <div className="mt-5 overflow-x-auto">
           {costSourceData.length === 0 ? (
-            <p className="py-5 text-sm text-slate-400">
+            <p className="py-5 text-sm text-[var(--text-secondary)]">
               No marketing spend or completed visit data available for this month.
             </p>
           ) : (
             <table className="w-full min-w-[600px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500">
-                  <th className="pb-3 font-medium">Lead Source</th>
-                  <th className="pb-3 font-medium">Marketing Spend</th>
-                  <th className="pb-3 font-medium">Completed Visits</th>
-                  <th className="pb-3 font-medium">Cost per Visit</th>
+                <tr className="bg-[var(--table-head-bg)] text-[var(--table-head-text)]">
+                  <th className="rounded-l-lg px-3 py-3 font-semibold">Lead Source</th>
+                  <th className="px-3 py-3 font-semibold">Marketing Spend</th>
+                  <th className="px-3 py-3 font-semibold">Completed Visits</th>
+                  <th className="rounded-r-lg px-3 py-3 font-semibold">Cost per Visit</th>
                 </tr>
               </thead>
 
@@ -435,21 +424,16 @@ function Analytics() {
                 {costSourceData.map(item => (
                   <tr
                     key={item.source}
-                    className="border-b border-slate-100 last:border-0"
+                    className="border-b border-[var(--border-color)] last:border-0"
                   >
-                    <td className="py-3 font-medium text-slate-700">
-                      {item.source}
-                    </td>
-
-                    <td className="py-3 text-slate-600">
+                    <td className="px-3 py-3 font-medium">{item.source}</td>
+                    <td className="px-3 py-3 text-[var(--text-secondary)]">
                       {formatCurrency(item.marketingSpend)}
                     </td>
-
-                    <td className="py-3 text-slate-600">
+                    <td className="px-3 py-3 text-[var(--text-secondary)]">
                       {item.completedVisits ?? 0}
                     </td>
-
-                    <td className="py-3 font-semibold text-slate-900">
+                    <td className="px-3 py-3 font-semibold">
                       {formatCurrency(item.costPerVisit)}
                     </td>
                   </tr>
@@ -459,28 +443,30 @@ function Analytics() {
           )}
         </div>
 
-        <p className="mt-4 text-xs text-slate-400">
+        <p className="mt-4 text-xs text-[var(--text-secondary)]">
           N/A means marketing spend has not been entered or there are no completed visits for that source.
         </p>
-      </div>
+      </section>
 
       {/* Visit Outcomes and Conversion */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">
+
+        {/* Visit Outcomes */}
+        <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
+          <h2 className="font-semibold">
             Site Visit Outcomes
           </h2>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Breakdown of all recorded visits
           </p>
 
           <div className="mt-6 space-y-5">
             {[
-              { label: 'Booked', value: booked, color: 'bg-blue-500' },
-              { label: 'Completed', value: completed, color: 'bg-green-500' },
-              { label: 'No Show', value: noShow, color: 'bg-orange-500' },
-              { label: 'Cancelled', value: cancelledVisits, color: 'bg-red-500' },
+              { label: 'Booked', value: booked },
+              { label: 'Completed', value: completed },
+              { label: 'No Show', value: noShow },
+              { label: 'Cancelled', value: cancelledVisits },
             ].map(item => {
               const percentage = totalVisits > 0
                 ? (item.value / totalVisits) * 100
@@ -489,18 +475,13 @@ function Analytics() {
               return (
                 <div key={item.label}>
                   <div className="mb-2 flex justify-between text-sm">
-                    <span className="font-medium text-slate-700">
-                      {item.label}
-                    </span>
-
-                    <span className="font-semibold text-slate-900">
-                      {item.value}
-                    </span>
+                    <span className="font-medium">{item.label}</span>
+                    <span className="font-semibold">{item.value}</span>
                   </div>
 
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-elevated)]">
                     <div
-                      className={`h-full rounded-full ${item.color}`}
+                      className="h-full rounded-full bg-[var(--accent)] transition-all"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
@@ -508,34 +489,31 @@ function Analytics() {
               )
             })}
           </div>
-        </div>
+        </section>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">
+        {/* Lead Conversion */}
+        <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
+          <h2 className="font-semibold">
             Lead Conversion
           </h2>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Leads with at least one site visit
           </p>
 
           <div className="mt-8 flex flex-col items-center">
-            <div className="relative flex h-40 w-40 items-center justify-center rounded-full border-[14px] border-slate-100">
-              <div
-                className="absolute inset-[-14px] rounded-full"
-                style={{
-                  background: `conic-gradient(#2563eb ${visitConversion}%, #e2e8f0 ${visitConversion}% 100%)`,
-                  mask: 'radial-gradient(farthest-side, transparent calc(100% - 14px), black calc(100% - 13px))',
-                  WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 14px), black calc(100% - 13px))',
-                }}
-              />
-
-              <div className="text-center">
-                <p className="text-3xl font-bold text-slate-900">
+            <div
+              className="relative flex h-40 w-40 items-center justify-center rounded-full"
+              style={{
+                background: `conic-gradient(var(--accent) ${visitConversion}%, var(--surface-elevated) ${visitConversion}% 100%)`,
+              }}
+            >
+              <div className="absolute inset-[14px] flex flex-col items-center justify-center rounded-full bg-[var(--surface)]">
+                <p className="text-3xl font-bold">
                   {visitConversion}%
                 </p>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Conversion
                 </p>
               </div>
@@ -543,45 +521,39 @@ function Analytics() {
 
             <div className="mt-6 flex w-full justify-around text-center">
               <div>
-                <p className="text-xl font-bold text-slate-900">
-                  {leadsWithVisits}
-                </p>
-
-                <p className="text-xs text-slate-500">
+                <p className="text-xl font-bold">{leadsWithVisits}</p>
+                <p className="text-xs text-[var(--text-secondary)]">
                   Leads with visits
                 </p>
               </div>
 
               <div>
-                <p className="text-xl font-bold text-slate-900">
-                  {totalLeads}
-                </p>
-
-                <p className="text-xs text-slate-500">
+                <p className="text-xl font-bold">{totalLeads}</p>
+                <p className="text-xs text-[var(--text-secondary)]">
                   Total leads
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Lead Sources */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
         <div className="flex items-center gap-2">
-          <BarChart3 size={20} className="text-slate-500" />
+          <BarChart3 size={20} className="text-[var(--accent)]" />
 
-          <h2 className="font-semibold text-slate-900">
+          <h2 className="font-semibold">
             Leads by Source
           </h2>
         </div>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Number of leads generated by each source
         </p>
 
         {sourceData.length === 0 ? (
-          <p className="mt-6 text-sm text-slate-400">
+          <p className="mt-6 text-sm text-[var(--text-secondary)]">
             No lead source data available.
           </p>
         ) : (
@@ -589,18 +561,15 @@ function Analytics() {
             {sourceData.map(([source, count]) => (
               <div key={source}>
                 <div className="mb-2 flex justify-between text-sm">
-                  <span className="font-medium text-slate-700">
-                    {source}
-                  </span>
-
-                  <span className="text-slate-600">
+                  <span className="font-medium">{source}</span>
+                  <span className="text-[var(--text-secondary)]">
                     {count} leads
                   </span>
                 </div>
 
-                <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-3 overflow-hidden rounded-full bg-[var(--surface-elevated)]">
                   <div
-                    className="h-full rounded-full bg-blue-500"
+                    className="h-full rounded-full bg-[var(--accent)]"
                     style={{
                       width: `${(count / maxSourceCount) * 100}%`,
                     }}
@@ -610,32 +579,32 @@ function Analytics() {
             ))}
           </div>
         )}
-      </div>
+      </section>
 
       {/* Recent Site Visits */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="font-semibold text-slate-900">
+      <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
+        <h2 className="font-semibold">
           Recent Site Visits
         </h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Latest visit records and their outcomes
         </p>
 
         {visits.length === 0 ? (
-          <p className="mt-6 text-sm text-slate-400">
+          <p className="mt-6 text-sm text-[var(--text-secondary)]">
             No site visits recorded yet.
           </p>
         ) : (
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500">
-                  <th className="pb-3 font-medium">Visit ID</th>
-                  <th className="pb-3 font-medium">Buyer</th>
-                  <th className="pb-3 font-medium">Project</th>
-                  <th className="pb-3 font-medium">Date</th>
-                  <th className="pb-3 font-medium">Status</th>
+                <tr className="bg-[var(--table-head-bg)] text-[var(--table-head-text)]">
+                  <th className="rounded-l-lg px-3 py-3 font-semibold">Visit ID</th>
+                  <th className="px-3 py-3 font-semibold">Buyer</th>
+                  <th className="px-3 py-3 font-semibold">Project</th>
+                  <th className="px-3 py-3 font-semibold">Date</th>
+                  <th className="rounded-r-lg px-3 py-3 font-semibold">Status</th>
                 </tr>
               </thead>
 
@@ -649,34 +618,34 @@ function Analytics() {
                   .map(visit => (
                     <tr
                       key={visit.id}
-                      className="border-b border-slate-100 last:border-0"
+                      className="border-b border-[var(--border-color)] last:border-0"
                     >
-                      <td className="py-3 font-medium text-slate-700">
+                      <td className="px-3 py-3 font-medium">
                         {visit.visitCode}
                       </td>
 
-                      <td className="py-3 text-slate-600">
+                      <td className="px-3 py-3 text-[var(--text-secondary)]">
                         {visit.lead?.buyerName || 'Unknown'}
                       </td>
 
-                      <td className="py-3 text-slate-600">
+                      <td className="px-3 py-3 text-[var(--text-secondary)]">
                         {visit.projectName}
                       </td>
 
-                      <td className="py-3 text-slate-600">
+                      <td className="px-3 py-3 text-[var(--text-secondary)]">
                         {visit.visitDate}
                       </td>
 
-                      <td className="py-3">
+                      <td className="px-3 py-3">
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                             visit.status === 'Completed'
-                              ? 'bg-green-100 text-green-700'
+                              ? 'bg-[var(--accent)] text-white'
                               : visit.status === 'No Show'
-                                ? 'bg-orange-100 text-orange-700'
+                                ? 'border border-[var(--accent)] text-[var(--text-primary)]'
                                 : visit.status === 'Cancelled'
-                                  ? 'bg-red-100 text-red-700'
-                                  : 'bg-blue-100 text-blue-700'
+                                  ? 'bg-[var(--table-head-bg)] text-[var(--table-head-text)]'
+                                  : 'bg-[var(--surface-elevated)] text-[var(--text-primary)]'
                           }`}
                         >
                           {visit.status}
@@ -688,8 +657,8 @@ function Analytics() {
             </table>
           </div>
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
 

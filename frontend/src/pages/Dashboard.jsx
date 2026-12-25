@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   Users,
@@ -146,21 +145,23 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <main className="min-w-0 flex-1 bg-slate-50 p-8">
-        <p className="text-slate-500">Loading dashboard...</p>
+      <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-8">
+        <p className="text-[var(--text-on-canvas)]">
+          Loading dashboard...
+        </p>
       </main>
     )
   }
 
   if (error) {
     return (
-      <main className="min-w-0 flex-1 bg-slate-50 p-8">
-        <h2 className="text-2xl font-bold text-slate-900">
+      <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-8">
+        <h2 className="text-2xl font-bold text-[var(--text-on-canvas)]">
           Dashboard
         </h2>
 
-        <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-5">
-          <p className="text-sm text-red-700">{error}</p>
+        <div className="mt-6 rounded-xl border border-red-400/40 bg-[var(--surface)] p-5">
+          <p className="text-sm text-red-400">{error}</p>
 
           <button
             onClick={loadDashboard}
@@ -175,30 +176,29 @@ function Dashboard() {
   }
 
   return (
-    <main className="min-w-0 flex-1 bg-slate-50 p-8">
+    <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-8">
 
       {/* Header */}
       <header className="relative mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl font-bold text-[var(--text-on-canvas)]">
             Dashboard
           </h2>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--text-on-canvas)] opacity-80">
             Welcome back! Here's your sales overview.
           </p>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[var(--text-on-canvas)] opacity-60">
             Live figures based on records stored in the database.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-
           <button
             onClick={loadDashboard}
             title="Refresh dashboard"
-            className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-600 hover:bg-slate-50"
+            className="rounded-lg border border-[var(--border-color)] bg-[var(--surface)] p-2.5 text-[var(--text-primary)] transition-colors hover:bg-[var(--hover-bg)] hover:text-[var(--hover-text)]"
           >
             <RefreshCw size={19} />
           </button>
@@ -211,10 +211,10 @@ function Dashboard() {
               setSearchTerm('')
             }}
             title="Search leads"
-            className={`rounded-lg border p-2.5 ${
+            className={`rounded-lg border p-2.5 transition-colors ${
               searchOpen
-                ? 'border-blue-300 bg-blue-50 text-blue-600'
-                : 'border-slate-200 bg-white text-slate-600'
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                : 'border-[var(--border-color)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--hover-bg)] hover:text-[var(--hover-text)]'
             }`}
           >
             <Search size={19} />
@@ -227,10 +227,10 @@ function Dashboard() {
               setSearchOpen(false)
             }}
             title="Notifications"
-            className={`relative rounded-lg border p-2.5 ${
+            className={`relative rounded-lg border p-2.5 transition-colors ${
               notificationsOpen
-                ? 'border-blue-300 bg-blue-50 text-blue-600'
-                : 'border-slate-200 bg-white text-slate-600'
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                : 'border-[var(--border-color)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--hover-bg)] hover:text-[var(--hover-text)]'
             }`}
           >
             <Bell size={19} />
@@ -244,7 +244,7 @@ function Dashboard() {
 
           <button
             onClick={() => navigate('/leads')}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+            className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
           >
             <Plus size={18} />
             Add Lead
@@ -253,9 +253,9 @@ function Dashboard() {
 
         {/* Search Panel */}
         {searchOpen && (
-          <div className="absolute right-0 top-16 z-40 w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+          <div className="absolute right-0 top-16 z-40 w-full max-w-sm rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-4 shadow-xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-slate-900">
+              <h3 className="font-semibold text-[var(--text-primary)]">
                 Search Leads
               </h3>
 
@@ -264,26 +264,26 @@ function Dashboard() {
                   setSearchOpen(false)
                   setSearchTerm('')
                 }}
-                className="text-slate-500 hover:text-slate-900"
+                className="text-[var(--text-secondary)] hover:text-[var(--hover-text)]"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-200 px-3">
-              <Search size={17} className="text-slate-400" />
+            <div className="mt-3 flex items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3">
+              <Search size={17} className="text-[var(--text-on-canvas)] opacity-60" />
 
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Name, lead ID, phone, source..."
-                className="w-full py-2.5 text-sm outline-none"
+                className="w-full bg-transparent py-2.5 text-sm text-[var(--input-text)] outline-none placeholder:opacity-60"
                 autoFocus
               />
             </div>
 
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-[var(--text-secondary)]">
               {filteredLeads.length} matching leads
             </p>
           </div>
@@ -291,15 +291,15 @@ function Dashboard() {
 
         {/* Notification Panel */}
         {notificationsOpen && (
-          <div className="absolute right-0 top-16 z-40 w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 p-4">
-              <h3 className="font-semibold text-slate-900">
+          <div className="absolute right-0 top-16 z-40 w-full max-w-md rounded-xl border border-[var(--border-color)] bg-[var(--surface)] shadow-xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-color)] p-4">
+              <h3 className="font-semibold text-[var(--text-primary)]">
                 Notifications
               </h3>
 
               <button
                 onClick={() => setNotificationsOpen(false)}
-                className="text-slate-500 hover:text-slate-900"
+                className="text-[var(--text-secondary)] hover:text-[var(--hover-text)]"
               >
                 <X size={18} />
               </button>
@@ -308,13 +308,13 @@ function Dashboard() {
             <div className="max-h-96 overflow-y-auto p-4">
               {notifications.length === 0 ? (
                 <div className="py-8 text-center">
-                  <Bell size={28} className="mx-auto text-slate-300" />
+                  <Bell size={28} className="mx-auto text-[var(--text-secondary)]" />
 
-                  <p className="mt-3 text-sm font-medium text-slate-600">
+                  <p className="mt-3 text-sm font-medium text-[var(--text-primary)]">
                     No notifications yet
                   </p>
 
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
                     New handoffs and site-visit reminders received during this session will appear here.
                   </p>
                 </div>
@@ -327,42 +327,42 @@ function Dashboard() {
                     return (
                       <div
                         key={`${notification.type}-${notification.visitId || notification.handoffId || index}-${index}`}
-                        className="rounded-lg border border-slate-200 p-3"
+                        className="rounded-lg border border-[var(--border-color)] bg-[var(--surface-secondary)] p-3"
                       >
                         <div className="flex items-center gap-2">
                           {isReminder ? (
-                            <CalendarClock size={18} className="text-blue-600" />
+                            <CalendarClock size={18} className="text-[var(--accent)]" />
                           ) : (
-                            <BellRing size={18} className="text-blue-600" />
+                            <BellRing size={18} className="text-[var(--accent)]" />
                           )}
 
-                          <h4 className="text-sm font-semibold text-slate-900">
+                          <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                             {isReminder
                               ? `${notification.reminderType} Site Visit Reminder`
                               : 'New Human Handoff Request'}
                           </h4>
                         </div>
 
-                        <div className="mt-3 space-y-2 text-sm text-slate-600">
+                        <div className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
                           <p>
-                            <strong>Buyer:</strong>{' '}
+                            <strong className="text-[var(--text-primary)]">Buyer:</strong>{' '}
                             {notification.buyerName || 'Not provided'}
                           </p>
 
                           {isReminder ? (
                             <>
                               <p>
-                                <strong>Project:</strong>{' '}
+                                <strong className="text-[var(--text-primary)]">Project:</strong>{' '}
                                 {notification.projectName}
                               </p>
 
                               <p>
-                                <strong>Date:</strong>{' '}
+                                <strong className="text-[var(--text-primary)]">Date:</strong>{' '}
                                 {notification.visitDate}
                               </p>
 
                               <p>
-                                <strong>Time:</strong>{' '}
+                                <strong className="text-[var(--text-primary)]">Time:</strong>{' '}
                                 {notification.visitTime}
                               </p>
 
@@ -371,7 +371,7 @@ function Dashboard() {
                                   href={notification.locationUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-blue-600 hover:underline"
+                                  className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
                                 >
                                   <MapPin size={15} />
                                   View location on Google Maps
@@ -388,19 +388,21 @@ function Dashboard() {
                               )}
 
                               <p>
-                                <strong>Assigned to:</strong>{' '}
+                                <strong className="text-[var(--text-primary)]">Assigned to:</strong>{' '}
                                 {notification.executiveName || 'Awaiting assignment'}
                               </p>
 
                               <p>
-                                <strong>Status:</strong>{' '}
+                                <strong className="text-[var(--text-primary)]">Status:</strong>{' '}
                                 {notification.status}
                               </p>
 
                               {notification.summary && (
-                                <div className="rounded-lg bg-slate-50 p-3">
-                                  <strong>Conversation Summary</strong>
-                                  <p className="mt-1 whitespace-pre-wrap text-xs text-slate-600">
+                                <div className="rounded-lg bg-[var(--app-bg)] p-3">
+                                  <strong className="text-[var(--text-primary)]">
+                                    Conversation Summary
+                                  </strong>
+                                  <p className="mt-1 whitespace-pre-wrap text-xs text-[var(--text-secondary)]">
                                     {notification.summary}
                                   </p>
                                 </div>
@@ -426,23 +428,23 @@ function Dashboard() {
           return (
             <div
               key={stat.title}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)] shadow-sm transition-colors"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-[var(--text-secondary)]">
                   {stat.title}
                 </p>
 
-                <div className="rounded-lg bg-slate-100 p-2 text-slate-700">
+                <div className="rounded-lg bg-[var(--surface-elevated)] p-2 text-[var(--accent)]">
                   <Icon size={20} />
                 </div>
               </div>
 
-              <h3 className="mt-4 text-3xl font-bold text-slate-900">
+              <h3 className="mt-4 text-3xl font-bold text-[var(--text-primary)]">
                 {stat.value}
               </h3>
 
-              <p className="mt-3 text-xs text-slate-500">
+              <p className="mt-3 text-xs text-[var(--text-secondary)]">
                 {stat.description}
               </p>
             </div>
@@ -451,14 +453,14 @@ function Dashboard() {
       </section>
 
       {/* Recent Leads */}
-      <section className="mt-8 rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-200 p-5">
+      <section className="mt-8 overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--surface)] text-[var(--text-primary)] shadow-sm">
+        <div className="flex items-center justify-between border-b border-[var(--border-color)] p-5">
           <div>
-            <h3 className="font-semibold text-slate-900">
+            <h3 className="font-semibold text-[var(--text-primary)]">
               {searchTerm.trim() ? 'Search Results' : 'Recent Leads'}
             </h3>
 
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               {searchTerm.trim()
                 ? `${recentLeads.length} matching leads`
                 : 'Latest enquiries retrieved from the database'}
@@ -467,7 +469,7 @@ function Dashboard() {
 
           <button
             onClick={() => navigate('/leads')}
-            className="text-sm font-medium text-blue-600"
+            className="text-sm font-medium text-[var(--accent)] hover:underline"
           >
             View all
           </button>
@@ -475,7 +477,7 @@ function Dashboard() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-[var(--table-head-bg)] text-xs uppercase text-[var(--table-head-text)]">
               <tr>
                 <th className="px-5 py-4">Lead</th>
                 <th className="px-5 py-4">Source</th>
@@ -488,38 +490,36 @@ function Dashboard() {
               {recentLeads.map((lead) => (
                 <tr
                   key={lead.id}
-                  className="border-t border-slate-100"
+                  className="border-t border-[var(--border-color)] transition-colors hover:bg-[var(--hover-bg)]"
                 >
                   <td className="px-5 py-4">
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-[var(--text-primary)]">
                       {lead.buyerName}
                     </p>
 
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       {lead.leadCode}
                     </p>
                   </td>
 
-                  <td className="px-5 py-4 text-slate-600">
+                  <td className="px-5 py-4 text-[var(--text-secondary)]">
                     {lead.source || 'Unknown'}
                   </td>
 
-                  <td className="px-5 py-4 text-slate-600">
+                  <td className="px-5 py-4 text-[var(--text-secondary)]">
                     {lead.projectName || 'Not specified'}
                   </td>
 
                   <td className="px-5 py-4">
-                    
-<span
-  className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
-    (lead.status || 'New Lead') === 'New Lead'
-      ? 'bg-blue-50 text-blue-700'
-      : 'bg-slate-100 text-slate-800'
-  }`}
->
-  {lead.status || 'New Lead'}
-</span>
-
+                    <span
+                      className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
+                        (lead.status || 'New Lead') === 'New Lead'
+                          ? 'bg-[var(--accent)] text-white'
+                          : 'bg-[var(--surface-elevated)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {lead.status || 'New Lead'}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -528,7 +528,7 @@ function Dashboard() {
                 <tr>
                   <td
                     colSpan="4"
-                    className="px-5 py-10 text-center text-sm text-slate-500"
+                    className="px-5 py-10 text-center text-sm text-[var(--text-secondary)]"
                   >
                     {searchTerm.trim()
                       ? 'No matching leads found.'

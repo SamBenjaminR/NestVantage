@@ -8,6 +8,7 @@ import {
 
 import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/Dashboard'
+import DashboardAI from './pages/DashboardAI'
 import Leads from './pages/Leads'
 import SiteVisits from './pages/SiteVisits'
 import Conversations from './pages/Conversations'
@@ -69,6 +70,9 @@ function AppRoutes() {
                 : <Navigate to="/" replace />
             }
           />
+            <Route
+            path="/business-ai"
+            element={<DashboardAI />} />
 
           <Route
             path="/marketing-spends"

@@ -237,7 +237,7 @@ export default function MarketingSpends() {
               setSuccess('')
               setShowForm(true)
             }}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
           >
             <Plus size={16} />
             Add Expense
@@ -273,22 +273,22 @@ export default function MarketingSpends() {
       </section>
 
       {/* Total Spend */}
-      <section className="rounded-xl border border-blue-100 bg-blue-50 p-5">
-        <div className="flex items-center gap-2 text-blue-700">
-          <IndianRupee size={20} />
-          <p className="text-sm font-medium">
-            Total Marketing Spend
-          </p>
-        </div>
+      <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5">
+       <div className="flex items-center gap-2 text-[var(--text-primary)]">
+    <IndianRupee size={20} />
+    <p className="text-sm font-medium">
+      Total Marketing Spend
+    </p>
+  </div>
 
-        <p className="mt-2 text-2xl font-bold text-blue-900">
-          {formatCurrency(totalSpend)}
-        </p>
+  <p className="mt-2 text-2xl font-bold text-[var(--text-primary)]">
+    {formatCurrency(totalSpend)}
+  </p>
 
-        <p className="mt-1 text-xs text-blue-700">
-          {selectedMonth} · {filteredSpends.length} source records
-        </p>
-      </section>
+  <p className="mt-1 text-xs text-[var(--text-secondary)]">
+    {selectedMonth} · {filteredSpends.length} source records
+  </p>
+</section>
 
       {/* Add/Edit Form */}
       {showForm && (

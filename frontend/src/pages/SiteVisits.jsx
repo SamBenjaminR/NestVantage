@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from 'react'
 
 import {
@@ -139,25 +138,49 @@ function SiteVisits() {
     (booking) => booking.status === 'Cancelled'
   ).length
 
+  const summaryCards = [
+    { label: 'Total Bookings', count: totalBookings },
+    { label: 'Booked', count: bookedCount },
+    { label: 'Completed', count: completedCount },
+    { label: 'No Show', count: noShowCount },
+    { label: 'Cancelled', count: cancelledCount },
+  ]
+
+  const getStatusStyle = (status) => {
+    switch (status) {
+      case 'Booked':
+        return 'bg-[var(--accent)] text-white'
+      case 'Completed':
+        return 'bg-[var(--surface-elevated)] text-[var(--text-primary)]'
+      case 'No Show':
+        return 'border border-[var(--accent)] text-[var(--text-primary)]'
+      case 'Cancelled':
+        return 'bg-[var(--table-head-bg)] text-[var(--table-head-text)]'
+      default:
+        return 'bg-[var(--surface-secondary)] text-[var(--text-primary)]'
+    }
+  }
+
   return (
-    <main className="min-w-0 flex-1 bg-slate-50 p-8">
+    <main className="min-w-0 flex-1 space-y-6 bg-[var(--app-bg)] p-6 text-[var(--text-on-canvas)]">
 
       {/* Header */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[var(--text-on-canvas)]">
             Site Visit Management
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--text-on-canvas)] opacity-70">
             View buyer bookings and manage site visit statuses.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={() => loadBookings(true)}
           disabled={refreshing || loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -167,77 +190,46 @@ function SiteVisits() {
         </button>
       </div>
 
+      {/* Error */}
       {error && (
-        <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-lg border border-[var(--accent)] bg-[var(--surface)] p-4 text-sm text-[var(--text-primary)]">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-10 text-center text-sm text-[var(--text-primary)]">
           Loading site visits...
         </div>
       ) : (
         <>
           {/* Summary Cards */}
-          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            {summaryCards.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
+              >
+                <p className="text-sm text-[var(--text-secondary)]">
+                  {item.label}
+                </p>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">
-                Total Bookings
-              </p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {totalBookings}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-blue-600">
-                Booked
-              </p>
-              <p className="mt-2 text-2xl font-bold text-blue-700">
-                {bookedCount}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-green-600">
-                Completed
-              </p>
-              <p className="mt-2 text-2xl font-bold text-green-700">
-                {completedCount}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-orange-600">
-                No Show
-              </p>
-              <p className="mt-2 text-2xl font-bold text-orange-700">
-                {noShowCount}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">
-                Cancelled
-              </p>
-              <p className="mt-2 text-2xl font-bold text-slate-700">
-                {cancelledCount}
-              </p>
-            </div>
-
+                <p className="mt-2 text-2xl font-bold">
+                  {item.count}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Site Visit Records */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6">
+          <section className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
 
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold">
                 All Site Visits
               </h2>
 
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 Buyer bookings received through the buyer booking page.
               </p>
             </div>
@@ -246,14 +238,14 @@ function SiteVisits() {
               <div className="py-12 text-center">
                 <CalendarDays
                   size={36}
-                  className="mx-auto text-slate-300"
+                  className="mx-auto text-[var(--accent)]"
                 />
 
-                <p className="mt-3 text-sm font-medium text-slate-600">
+                <p className="mt-3 text-sm font-medium">
                   No site visits found.
                 </p>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   Buyer bookings will appear here.
                 </p>
               </div>
@@ -263,33 +255,27 @@ function SiteVisits() {
                 {bookings.map((booking) => (
                   <div
                     key={booking.id}
-                    className="rounded-xl border border-slate-200 p-5"
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] p-5 transition-colors hover:bg-[var(--surface-elevated)]"
                   >
 
                     {/* Buyer and Project */}
                     <div className="flex flex-wrap items-start justify-between gap-3">
 
                       <div>
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="font-semibold">
                           {booking.name}
                         </h3>
 
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-[var(--text-secondary)]">
                           {booking.project}
                         </p>
                       </div>
 
                       {/* Status */}
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          booking.status === 'Booked'
-                            ? 'bg-blue-50 text-blue-700'
-                            : booking.status === 'Completed'
-                            ? 'bg-green-50 text-green-700'
-                            : booking.status === 'No Show'
-                            ? 'bg-orange-50 text-orange-700'
-                            : 'bg-slate-100 text-slate-600'
-                        }`}
+                        className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusStyle(
+                          booking.status
+                        )}`}
                       >
                         {booking.status}
                       </span>
@@ -297,22 +283,28 @@ function SiteVisits() {
                     </div>
 
                     {/* Visit Details */}
-                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--text-secondary)]">
 
                       <span className="inline-flex items-center gap-2">
-                        <CalendarDays size={16} />
+                        <CalendarDays
+                          size={16}
+                          className="text-[var(--accent)]"
+                        />
                         {booking.date}
                       </span>
 
                       <span className="inline-flex items-center gap-2">
-                        <Clock size={16} />
+                        <Clock
+                          size={16}
+                          className="text-[var(--accent)]"
+                        />
                         {booking.time}
                       </span>
 
                     </div>
 
                     {/* Booking ID */}
-                    <p className="mt-3 text-xs text-slate-400">
+                    <p className="mt-3 text-xs text-[var(--text-secondary)]">
                       Booking ID: {booking.visitCode || booking.id}
                     </p>
 
@@ -322,7 +314,7 @@ function SiteVisits() {
                         href={booking.locationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline"
+                        className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] hover:underline"
                       >
                         <MapPin size={16} />
                         View Location
@@ -331,33 +323,36 @@ function SiteVisits() {
 
                     {/* Staff Actions */}
                     {booking.status === 'Booked' && (
-                      <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                      <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-4">
 
                         <button
+                          type="button"
                           onClick={() =>
                             handleVisitStatus(booking.id, 'Completed')
                           }
                           disabled={updatingId === booking.id}
-                          className="inline-flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 text-xs font-medium text-green-700 transition hover:bg-green-100 disabled:opacity-50"
+                          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <CheckCircle2 size={15} />
                           Completed
                         </button>
 
                         <button
+                          type="button"
                           onClick={() =>
                             handleVisitStatus(booking.id, 'No Show')
                           }
                           disabled={updatingId === booking.id}
-                          className="rounded-lg bg-orange-50 px-3 py-2 text-xs font-medium text-orange-700 transition hover:bg-orange-100 disabled:opacity-50"
+                          className="rounded-lg border border-[var(--accent)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           No Show
                         </button>
 
                         <button
+                          type="button"
                           onClick={() => cancelBooking(booking.id)}
                           disabled={updatingId === booking.id}
-                          className="inline-flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 transition hover:bg-red-100 disabled:opacity-50"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <XCircle size={15} />
                           Cancel Visit
@@ -367,7 +362,7 @@ function SiteVisits() {
                     )}
 
                     {updatingId === booking.id && (
-                      <p className="mt-2 text-xs text-slate-400">
+                      <p className="mt-2 text-xs text-[var(--text-secondary)]">
                         Updating visit status...
                       </p>
                     )}

@@ -17,6 +17,7 @@ import {
   Moon,
   X,
   IndianRupee,
+  Sparkles,
 } from 'lucide-react'
 
 import { NavLink, useNavigate } from 'react-router-dom'
@@ -36,6 +37,13 @@ const menuItems = [
     path: '/',
     roles: ['ADMIN', 'SALES_HEAD', 'SALES_EXECUTIVE'],
   },
+
+  {
+  name: 'Business AI',
+  icon: Sparkles,
+  path: '/business-ai',
+  roles: ['ADMIN', 'SALES_HEAD', 'SALES_EXECUTIVE'],
+},
   {
     name: 'Leads',
     icon: Users,
@@ -116,29 +124,29 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           type="button"
           aria-label="Close navigation menu"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
         />
       )}
 
       {/* Sidebar / Mobile drawer */}
       <aside
         aria-label="Main navigation"
-        className={`fixed inset-y-0 left-0 z-50 flex h-screen min-h-0 w-72 max-w-[85vw] shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white p-5 shadow-xl transition-transform duration-300 md:sticky md:top-0 md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen min-h-0 w-72 max-w-[85vw] shrink-0 flex-col overflow-hidden border-r border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)] shadow-xl transition-transform duration-300 md:sticky md:top-0 md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:shadow-none ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand */}
         <div className="mb-8 flex items-center justify-between gap-3 md:mb-10">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="shrink-0 rounded-xl bg-blue-600 p-2 text-white">
+            <div className="shrink-0 rounded-xl bg-[var(--accent)] p-2 text-white shadow-md">
               <Building2 size={23} />
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-xl font-bold text-slate-900">
+              <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
                 NestVantage
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Real Estate Intelligence
               </p>
             </div>
@@ -147,14 +155,14 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)] md:hidden"
             aria-label="Close menu"
           >
             <X size={21} />
           </button>
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
           Workspace
         </p>
 
@@ -170,10 +178,10 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                 end={item.path === '/'}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
+                  `flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[var(--accent)] text-white shadow-md'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]'
                   }`
                 }
               >
@@ -185,22 +193,22 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
         </nav>
 
         {/* Account and settings */}
-        <div className="mt-4 shrink-0 border-t border-slate-200 pt-4">
+        <div className="mt-4 shrink-0 border-t border-[var(--border-color)] pt-4">
           <button
             type="button"
             onClick={openSettings}
-            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-600 hover:bg-slate-100"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]"
           >
             <Settings size={19} />
             Settings
           </button>
 
-          <div className="mt-5 rounded-xl bg-slate-50 p-3">
-            <p className="break-words text-sm font-semibold text-slate-800">
+          <div className="mt-5 rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] p-3">
+            <p className="break-words text-sm font-semibold text-[var(--text-primary)]">
               {user?.name || 'Sales Team'}
             </p>
 
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               {user?.role === 'ADMIN'
                 ? 'Admin'
                 : user?.role === 'SALES_HEAD'
@@ -210,7 +218,7 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                     : 'User'}
             </p>
 
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Company A · Ahmedabad
             </p>
           </div>
@@ -220,25 +228,25 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
       {/* Settings modal */}
       {settingsOpen && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
           onClick={() => setSettingsOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="settings-title"
-            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-6 flex items-center justify-between gap-3">
               <div>
                 <h2
                   id="settings-title"
-                  className="text-xl font-bold text-slate-900"
+                  className="text-xl font-bold text-[var(--text-primary)]"
                 >
                   Settings
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   Customize your NestVantage experience
                 </p>
               </div>
@@ -246,7 +254,7 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               <button
                 type="button"
                 onClick={() => setSettingsOpen(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]"
                 aria-label="Close settings"
               >
                 <X size={20} />
@@ -254,7 +262,7 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             </div>
 
             <div className="mb-6">
-              <h3 className="mb-3 text-sm font-semibold text-slate-800">
+              <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                 Appearance
               </h3>
 
@@ -266,8 +274,8 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                   }}
                   className={`flex items-center justify-center gap-2 rounded-xl border p-4 text-sm font-medium transition ${
                     theme === 'light'
-                      ? 'border-blue-600 bg-blue-50 text-blue-700'
-                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                      : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]'
                   }`}
                 >
                   <Sun size={19} />
@@ -281,8 +289,8 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                   }}
                   className={`flex items-center justify-center gap-2 rounded-xl border p-4 text-sm font-medium transition ${
                     theme === 'dark'
-                      ? 'border-blue-600 bg-blue-50 text-blue-700'
-                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                      : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]'
                   }`}
                 >
                   <Moon size={19} />
@@ -291,16 +299,16 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               </div>
             </div>
 
-            <div className="border-t border-slate-200 pt-5">
-              <h3 className="mb-3 text-sm font-semibold text-slate-800">
+            <div className="border-t border-[var(--border-color)] pt-5">
+              <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                 Account
               </h3>
 
-              <div className="mb-4 rounded-lg bg-slate-50 p-3">
-                <p className="break-words text-sm font-medium text-slate-800">
+              <div className="mb-4 rounded-lg border border-[var(--border-color)] bg-[var(--surface-secondary)] p-3">
+                <p className="break-words text-sm font-medium text-[var(--text-primary)]">
                   {user?.name}
                 </p>
-                <p className="mt-1 break-all text-xs text-slate-500">
+                <p className="mt-1 break-all text-xs text-[var(--text-secondary)]">
                   {user?.email}
                 </p>
               </div>
@@ -308,7 +316,7 @@ function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-400/50 px-4 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-500/15 hover:text-red-200"
               >
                 <LogOut size={18} />
                 Logout

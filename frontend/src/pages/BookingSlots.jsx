@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   Plus,
@@ -188,8 +187,8 @@ export default function BookingSlots() {
 
   if (!isManager) {
     return (
-      <main className="p-6">
-        <p className="rounded-xl border bg-white p-6 text-gray-600">
+      <main className="min-w-0 flex-1 bg-[var(--app-bg)] p-6">
+        <p className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
           You do not have permission to manage booking slots.
         </p>
       </main>
@@ -197,14 +196,15 @@ export default function BookingSlots() {
   }
 
   return (
-    <main className="min-w-0 flex-1 space-y-6 p-6">
+    <main className="min-w-0 flex-1 space-y-6 bg-[var(--app-bg)] p-6 text-[var(--text-on-canvas)]">
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-[var(--text-on-canvas)]">
             Booking Slots
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[var(--text-on-canvas)] opacity-70">
             Manage site visit appointment times for each project.
           </p>
         </div>
@@ -213,7 +213,7 @@ export default function BookingSlots() {
           <button
             type="button"
             onClick={loadSlots}
-            className="flex items-center gap-2 rounded-lg border px-4 py-2"
+            className="flex items-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
           >
             <RefreshCw size={16} />
             Refresh
@@ -228,7 +228,7 @@ export default function BookingSlots() {
               setSuccess('')
               setShowForm(true)
             }}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
           >
             <Plus size={16} />
             Add Slot
@@ -236,25 +236,27 @@ export default function BookingSlots() {
         </div>
       </div>
 
+      {/* Messages */}
       {error && (
-        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-lg border border-[var(--accent)] bg-[var(--surface)] p-3 text-sm text-[var(--text-primary)]">
           {String(error)}
         </div>
       )}
 
       {success && (
-        <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+        <div className="rounded-lg border border-[var(--accent)] bg-[var(--surface)] p-3 text-sm text-[var(--text-primary)]">
           {success}
         </div>
       )}
 
+      {/* Add/Edit Form */}
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl border bg-white p-5"
+          className="space-y-4 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)]"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold">
               {editingId ? 'Edit Booking Slot' : 'Add Booking Slot'}
             </h2>
 
@@ -262,7 +264,7 @@ export default function BookingSlots() {
               type="button"
               onClick={handleCancel}
               aria-label="Close form"
-              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+              className="rounded-lg p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--hover-text)]"
             >
               <X size={19} />
             </button>
@@ -270,7 +272,7 @@ export default function BookingSlots() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">
+              <label className="mb-1 block text-sm font-medium">
                 Project Name
               </label>
 
@@ -281,12 +283,12 @@ export default function BookingSlots() {
                 placeholder="Example: Project 1"
                 required
                 maxLength={150}
-                className="w-full rounded-lg border px-3 py-2"
+                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3 py-2 text-[var(--input-text)] placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">
+              <label className="mb-1 block text-sm font-medium">
                 Appointment Time
               </label>
 
@@ -298,21 +300,22 @@ export default function BookingSlots() {
                 required
                 pattern="(0?[1-9]|1[0-2]):[0-5][0-9] (AM|PM)"
                 title="Use 12-hour format, e.g. 10:00 AM or 02:00 PM"
-                className="w-full rounded-lg border px-3 py-2"
+                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3 py-2 text-[var(--input-text)] placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
               />
 
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Use 12-hour format, such as 10:00 AM or 02:00 PM.
               </p>
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-gray-700">
+          <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               name="active"
               checked={form.active}
               onChange={handleChange}
+              className="accent-[var(--accent)]"
             />
             Active (available for site visit booking)
           </label>
@@ -321,7 +324,7 @@ export default function BookingSlots() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-blue-600 px-5 py-2 text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving
                 ? 'Saving...'
@@ -333,7 +336,7 @@ export default function BookingSlots() {
             <button
               type="button"
               onClick={handleCancel}
-              className="rounded-lg border px-5 py-2"
+              className="rounded-lg border border-[var(--border-color)] px-5 py-2 text-sm transition-colors hover:bg-[var(--surface-elevated)]"
             >
               Cancel
             </button>
@@ -341,11 +344,14 @@ export default function BookingSlots() {
         </form>
       )}
 
+      {/* Booking Slots */}
       {loading ? (
-        <p className="text-gray-500">Loading booking slots...</p>
+        <p className="text-sm text-[var(--text-on-canvas)] opacity-70">
+          Loading booking slots...
+        </p>
       ) : slots.length === 0 ? (
-        <div className="rounded-xl border bg-white p-6 text-gray-500">
-          <Clock size={28} className="mb-2" />
+        <div className="rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)]">
+          <Clock size={28} className="mb-2 text-[var(--accent)]" />
           No booking slots configured yet.
         </div>
       ) : (
@@ -353,14 +359,14 @@ export default function BookingSlots() {
           {Object.entries(groupedSlots).map(([projectName, projectSlots]) => (
             <section
               key={projectName}
-              className="space-y-3 rounded-xl border bg-white p-5"
+              className="space-y-3 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold text-gray-900">
+                <h2 className="text-lg font-semibold">
                   {projectName}
                 </h2>
 
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-[var(--text-secondary)]">
                   {projectSlots.filter((slot) => slot.active).length} active
                   / {projectSlots.length} total slots
                 </span>
@@ -370,26 +376,26 @@ export default function BookingSlots() {
                 {projectSlots.map((slot) => (
                   <div
                     key={slot.id}
-                    className="rounded-lg border p-4"
+                    className="rounded-lg border border-[var(--border-color)] bg-[var(--surface-secondary)] p-4 transition-colors hover:bg-[var(--surface-elevated)]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 font-semibold text-gray-800">
-                        <Clock size={17} className="text-blue-600" />
+                      <div className="flex items-center gap-2 font-semibold">
+                        <Clock size={17} className="text-[var(--accent)]" />
                         {slot.slotTime}
                       </div>
 
                       <span
-                        className={`rounded-full px-2 py-1 text-xs ${
+                        className={`rounded-full px-2 py-1 text-xs font-medium ${
                           slot.active
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-gray-100 text-gray-600'
+                            ? 'bg-[var(--accent)] text-white'
+                            : 'bg-[var(--surface-elevated)] text-[var(--text-primary)]'
                         }`}
                       >
                         {slot.active ? 'Active' : 'Inactive'}
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs text-gray-500">
+                    <p className="mt-2 text-xs text-[var(--text-secondary)]">
                       Slot ID: {slot.id}
                     </p>
 
@@ -397,7 +403,7 @@ export default function BookingSlots() {
                       <button
                         type="button"
                         onClick={() => handleEdit(slot)}
-                        className="flex items-center gap-1 rounded-lg border px-3 py-2 text-xs"
+                        className="flex items-center gap-1 rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs transition-colors hover:bg-[var(--surface)]"
                       >
                         <Pencil size={14} />
                         Edit
@@ -406,7 +412,7 @@ export default function BookingSlots() {
                       <button
                         type="button"
                         onClick={() => handleToggle(slot)}
-                        className="rounded-lg border px-3 py-2 text-xs"
+                        className="rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs transition-colors hover:bg-[var(--surface)]"
                       >
                         {slot.active ? 'Deactivate' : 'Activate'}
                       </button>
@@ -414,7 +420,7 @@ export default function BookingSlots() {
                       <button
                         type="button"
                         onClick={() => handleDelete(slot)}
-                        className="flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs text-red-600"
+                        className="flex items-center gap-1 rounded-lg border border-[var(--accent)] px-3 py-2 text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--accent)] hover:text-white"
                       >
                         <Trash2 size={14} />
                         Delete
